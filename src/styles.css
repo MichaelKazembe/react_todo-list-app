@@ -1,0 +1,214 @@
+* {
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu,
+    Cantarell, sans-serif;
+  box-sizing: border-box;
+}
+
+body {
+  background: #f8f9fa;
+  color: #37474f;
+  max-width: 700px;
+  padding: 2rem;
+  margin: 0 auto;
+  min-height: 100vh;
+}
+
+.new-item-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  background: #ffffff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.btn {
+  background: #4caf50;
+  border: none;
+  color: #ffffff;
+  padding: 0.75em 1.5em;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background: #bca92d;
+  transform: translateY(-1px);
+}
+
+.btn.btn-danger {
+  background: #ef5350;
+  ;
+}
+
+.btn.btn-danger:hover,
+.btn.btn-danger:focus-visible {
+  background: #e53935;
+}
+
+.new-item-form input {
+  outline: none;
+  border: 2px solid #e0e0e0;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 0.75em 1em;
+  color: #37474f;
+  font-size: 1rem;
+  transition: border-color 0.2s ease;
+}
+
+.new-item-form input:focus {
+  border-color: #4caf50;
+}
+
+.header {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  color: #2e7d32;
+  text-align: center;
+}
+
+.todo-list {
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.list {
+  padding: 1rem;
+  list-style: none;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+}
+
+.list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  background: #ffffff;
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.list li:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transform: translateY(-2px);
+}
+
+.list li:has(input:checked) label {
+  color: #4caf50;
+  text-decoration: line-through;
+}
+
+.list li label {
+  display: flex;
+  gap: 0.75rem;
+  padding: 0.5rem;
+  cursor: pointer;
+  align-items: center;
+  flex: 1;
+}
+
+.list li:has(input:focus-visible) label {
+  outline: 2px solid #4caf50;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.list li input {
+  outline: none;
+  width: 0;
+  height: 0;
+  appearance: none;
+  pointer-events: none;
+  position: absolute;
+}
+
+.list li label::before {
+  content: "";
+  display: block;
+  width: 1.25rem;
+  height: 1.25rem;
+  background: #ffffff;
+  border: 2px solid #cfd8dc;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.list li label:hover::before {
+  border-color: #4caf50;
+}
+
+.list li:has(input:checked) label::before {
+  content: "✓";
+  background: #4caf50;
+  border-color: #4caf50;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: bold;
+}
+
+.list li:has(input:checked) label:hover::before {
+  background: #43a047;
+  border-color: #43a047;
+}
+
+.list li .btn-delete {
+  margin-left: auto;
+  background: transparent;
+  border: 1px solid #e0e0e0;
+  color: #9e9e9e;
+  padding: 0.5em 0.75em;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  transition: all 0.2s ease;
+}
+
+.list li .btn-delete:hover,
+.list li .btn-delete:focus-visible {
+  background: #ef5350;
+  border-color: #ef5350;
+  color: #ffffff;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 1rem;
+  }
+
+  .header {
+    font-size: 1.5rem;
+  }
+
+  .new-item-form,
+  .list li {
+    padding: 1rem;
+  }
+}
